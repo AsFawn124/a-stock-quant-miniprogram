@@ -1,0 +1,125 @@
+/* pages/my/my.wxss */
+.user-card {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 20rpx;
+  padding: 60rpx 40rpx;
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.avatar {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  border: 4rpx solid rgba(255, 255, 255, 0.5);
+  overflow: hidden;
+  margin-right: 30rpx;
+}
+
+.avatar image {
+  width: 100%;
+  height: 100%;
+}
+
+.user-info {
+  color: white;
+  display: flex;
+  flex-direction: column;
+}
+
+.nickname {
+  font-size: 36rpx;
+  font-weight: 500;
+  margin-bottom: 8rpx;
+}
+
+.tip {
+  font-size: 24rpx;
+  opacity: 0.9;
+}
+
+.menu-list {
+  padding: 0;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  padding: 28rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+}
+
+.menu-icon {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 24rpx;
+}
+
+.menu-icon.image {
+  width: 36rpx;
+  height: 36rpx;
+}
+
+.menu-icon.icon-blue {
+  background: linear-gradient(135deg, #5B8FF9, #4A7FE8);
+}
+
+.menu-icon.icon-green {
+  background: linear-gradient(135deg, #61DDAA, #52c41a);
+}
+
+.menu-icon.icon-orange {
+  background: linear-gradient(135deg, #FFC53D, #fa8c16);
+}
+
+.menu-icon.icon-purple {
+  background: linear-gradient(135deg, #AB83FF, #9254de);
+}
+
+.menu-text {
+  flex: 1;
+}
+
+.menu-name {
+  font-size: 30rpx;
+  color: #333;
+  display: block;
+  margin-bottom: 4rpx;
+}
+
+.menu-desc {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.menu-item .arrow {
+  width: 24rpx;
+  height: 24rpx;
+  opacity: 0.3;
+}
+
+.btn-logout {
+  background: #fff1f0;
+  color: #ff4d4f;
+  border-radius: 50rpx;
+  font-size: 30rpx;
+  padding: 20rpx 0;
+  border: none;
+}
+
+.disclaimer {
+  padding: 40rpx 0;
+  text-align: center;
+  font-size: 22rpx;
+  color: #999;
+  line-height: 1.8;
+}

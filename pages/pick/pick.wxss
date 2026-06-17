@@ -1,0 +1,160 @@
+/* pages/pick/pick.wxss */
+.weight-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.weight-item.last {
+  border-bottom: none;
+}
+
+.weight-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.weight-name {
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 4rpx;
+}
+
+.weight-desc {
+  font-size: 22rpx;
+  color: #999;
+}
+
+.weight-value {
+  background: #5B8FF9;
+  color: white;
+  font-size: 28rpx;
+  font-weight: 500;
+  padding: 8rpx 24rpx;
+  border-radius: 20rpx;
+}
+
+.weight-hint {
+  font-size: 22rpx;
+  color: #999;
+  margin-top: 16rpx;
+  text-align: center;
+}
+
+.sector-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16rpx;
+  margin-top: 10rpx;
+}
+
+.sector-item {
+  background: #f8f9fa;
+  border-radius: 12rpx;
+  padding: 20rpx;
+  text-align: center;
+  font-size: 28rpx;
+  color: #333;
+  position: relative;
+}
+
+.sector-item .checkmark {
+  position: absolute;
+  top: 6rpx;
+  right: 10rpx;
+  color: #5B8FF9;
+  font-weight: 600;
+  font-size: 24rpx;
+}
+
+.run-btn {
+  margin: 20rpx 0;
+}
+
+.stock-list {
+  margin-top: 10rpx;
+}
+
+.stock-item {
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.stock-item:last-child {
+  border-bottom: none;
+}
+
+.stock-main {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.stock-name {
+  font-size: 30rpx;
+  font-weight: 500;
+  color: #333;
+}
+
+.stock-code {
+  font-size: 24rpx;
+  color: #999;
+  margin-left: 10rpx;
+}
+
+.score-box {
+  text-align: right;
+}
+
+.score {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #5B8FF9;
+}
+
+.stock-factors {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10rpx;
+}
+
+.factor-item {
+  background: #f8f9fa;
+  border-radius: 8rpx;
+  padding: 10rpx;
+  text-align: center;
+}
+
+.f-label {
+  font-size: 22rpx;
+  color: #999;
+  display: block;
+  margin-bottom: 4rpx;
+}
+
+.f-val {
+  font-size: 26rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+.failure-list {
+  padding-top: 10rpx;
+}
+
+.failure-item {
+  font-size: 26rpx;
+  color: #666;
+  line-height: 1.7;
+  padding: 6rpx 0;
+}
+
+.disclaimer {
+  padding: 30rpx 0;
+  text-align: center;
+  font-size: 22rpx;
+  color: #999;
+}

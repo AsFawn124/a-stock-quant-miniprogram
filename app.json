@@ -1,0 +1,51 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/index/index",
+    "pages/analyze/analyze",
+    "pages/strategy/strategy",
+    "pages/pick/pick",
+    "pages/risk/risk",
+    "pages/my/my"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#5B8FF9",
+    "navigationBarTitleText": "A股量化助手",
+    "navigationBarTextStyle": "white"
+  },
+  "tabBar": {
+    "color": "#7A7E83",
+    "selectedColor": "#5B8FF9",
+    "borderStyle": "black",
+    "backgroundColor": "#F7F9FC",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "iconPath": "static/images/home.png",
+        "selectedIconPath": "static/images/home-active.png",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/analyze/analyze",
+        "iconPath": "static/images/analyze.png",
+        "selectedIconPath": "static/images/analyze-active.png",
+        "text": "分析"
+      },
+      {
+        "pagePath": "pages/strategy/strategy",
+        "iconPath": "static/images/strategy.png",
+        "selectedIconPath": "static/images/strategy-active.png",
+        "text": "策略"
+      },
+      {
+        "pagePath": "pages/my/my",
+        "iconPath": "static/images/my.png",
+        "selectedIconPath": "static/images/my-active.png",
+        "text": "我的"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

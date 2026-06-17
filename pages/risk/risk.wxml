@@ -1,0 +1,81 @@
+<!--pages/risk/risk.wxml-->
+<view class="container">
+  <!-- 说明 -->
+  <view class="card info-card">
+    <text class="info-text">🛡️ 风控规则：</text>
+    <text class="info-item">• 单只股票持仓不超过 10%</text>
+    <text class="info-item">• 单一行业持仓不超过 30%</text>
+    <text class="info-item">• 策略最大回撤不超过 20%</text>
+  </view>
+
+  <!-- 当前持仓列表 -->
+  <view class="card">
+    <view class="card-title">当前持仓</view>
+    
+    <view class="position-list">
+      <view class="position-item" wx:for="{{positions}}" wx:key="index">
+        <view class="position-header">
+          <text class="position-name">{{item.name || '请输入股票名称'}} ({{item.code || '代码'}})</text>
+          <text class="del-btn" bindtap="deletePosition" data-index="{{index}}">删除</text>
+        </view>
+        <view class="position-fields">
+          <view class="field">
+            <text>权重 %</text>
+            <input type="digit" placeholder="输入持仓百分比" bindinput="onWeightInput" data-index="{{index}}" value="{{item.weight}}" />
+          </view>
+          <view class="field">
+            <text>行业</text>
+            <input type="text" placeholder="输入行业名称" bindinput="onIndustryInput" data-index="{{index}}" value="{{item.industry}}" />
+          </view>
+        </view>
+        <view class="check-result">
+          <text class="check-badge {{item.weight <= 10 ? 'ok' : 'bad'}}">
+            {{item.weight <= 10 ? '✅ 单票合规' : '❌ 单票超配'}}
+          </text>
+        </view>
+      </view>
+    </view>
+
+    <button class="btn-outline add-btn" bindtap="addPosition">+ 添加持仓</button>
+  </view>
+
+  <!-- 最大回撤 -->
+  <view class="card">
+    <view class="card-title">策略最大回撤 (%)</view>
+    <view class="maxdd-input">
+      <input type="digit" placeholder="输入策略历史最大回撤百分比" bindinput="onMaxDDInput" value="{{max_drawdown}}" />
+    </view>
+  </view>
+
+  <!-- 开始审核 -->
+  <button class="btn-primary check-btn" bindtap="doCheck" loading="{{loading}}">
+    开始风控审核
+  </button>
+
+  <!-- 审核结果 -->
+  <view class="card" wx:if="{{result}}">
+    <view class="card-title">审核结果</view>
+    
+    <view class="result-summary">
+      <text class="summary-badge {{result.passed ? 'badge-success' : 'badge-danger'}}">
+        {{result.passed ? '✅ 通过审核' : '❌ 未通过审核'}}
+      </text>
+      <text class="summary-reason">{{result.reason}}</text>
+    </view>
+
+    <view class="check-list">
+      <view class="check-item" wx:for="{{result.checks}}" wx:key="*this">
+        <text class="check-text">
+          <text>{{item.item}}</text>
+          <text class="check-status {{item.passed ? 'ok' : 'bad'}}">
+            {{item.passed ? '✓ 通过' : '✗ 不通过'}}
+          </text>
+        </text>
+      </view>
+    </view>
+  </view>
+
+  <view class="disclaimer">
+    <text>⚠️ 风控建议仅供参考，投资请做好独立判断</text>
+  </view>
+</view>

@@ -1,0 +1,226 @@
+<!--pages/analyze/analyze.wxml-->
+<view class="container">
+  <!-- 基本信息 -->
+  <view class="card basic-card">
+    <view class="basic-header">
+      <view>
+        <text class="stock-name">{{basic.name}}</text>
+        <text class="stock-code">{{basic.code}} {{basic.market}}</text>
+      </view>
+      <view class="price-box">
+        <text class="current-price {{basic.change_pct > 0 ? 'price-up' : 'price-down'}}">{{basic.current_price.toFixed(2)}}</text>
+        <text class="change-pct {{basic.change_pct > 0 ? 'price-up' : 'price-down'}}">
+          {{basic.change_pct > 0 ? '+' : ''}}{{basic.change_pct.toFixed(2)}}%
+        </text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 技术指标 -->
+  <view class="card">
+    <view class="card-title">技术指标</view>
+    
+    <!-- KDJ -->
+    <view class="indicator-item">
+      <view class="indicator-header">
+        <text class="indicator-name">KDJ 随机指标</text>
+        <text class="indicator-signal {{kdj.signal.indexOf('看涨') > -1 ? 'bull' : kdj.signal.indexOf('看跌') > -1 ? 'bear' : 'neutral'}}">
+          {{kdj.signal}}
+        </text>
+      </view>
+      <view class="indicator-values">
+        <view class="val-item">
+          <text class="val-label">K</text>
+          <text class="val-num">{{kdj.k.toFixed(2)}}</text>
+        </view>
+        <view class="val-item">
+          <text class="val-label">D</text>
+          <text class="val-num">{{kdj.d.toFixed(2)}}</text>
+        </view>
+        <view class="val-item">
+          <text class="val-label">J</text>
+          <text class="val-num">{{kdj.j.toFixed(2)}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- MACD -->
+    <view class="indicator-item">
+      <view class="indicator-header">
+        <text class="indicator-name">MACD 指数平滑</text>
+        <text class="indicator-signal {{macd.signal.indexOf('看涨') > -1 ? 'bull' : macd.signal.indexOf('看跌') > -1 ? 'bear' : 'neutral'}}">
+          {{macd.signal}}
+        </text>
+      </view>
+      <view class="indicator-values">
+        <view class="val-item">
+          <text class="val-label">DIF</text>
+          <text class="val-num">{{macd.dif.toFixed(3)}}</text>
+        </view>
+        <view class="val-item">
+          <text class="val-label">DEA</text>
+          <text class="val-num">{{macd.dea.toFixed(3)}}</text>
+        </view>
+        <view class="val-item">
+          <text class="val-label">MACD</text>
+          <text class="val-num">{{macd.macd.toFixed(3)}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 布林带 -->
+    <view class="indicator-item">
+      <view class="indicator-header">
+        <text class="indicator-name">布林带 BOLL</text>
+        <text class="indicator-signal">{{bollinger.position}}</text>
+      </view>
+      <view class="indicator-values">
+        <view class="val-item">
+          <text class="val-label">上轨</text>
+          <text class="val-num">{{bollinger.upper.toFixed(2)}}</text>
+        </view>
+        <view class="val-item">
+          <text class="val-label">中轨</text>
+          <text class="val-num">{{bollinger.middle.toFixed(2)}}</text>
+        </view>
+        <view class="val-item">
+          <text class="val-label">下轨</text>
+          <text class="val-num">{{bollinger.lower.toFixed(2)}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 均线 -->
+    <view class="indicator-item last">
+      <view class="indicator-header">
+        <text class="indicator-name">均线系统</text>
+        <text class="indicator-signal">{{ma.trend}}</text>
+      </view>
+      <view class="indicator-values">
+        <view class="val-item">
+          <text class="val-label">MA5</text>
+          <text class="val-num">{{ma.ma5.toFixed(2)}}</text>
+        </view>
+        <view class="val-item">
+          <text class="val-label">MA10</text>
+          <text class="val-num">{{ma.ma10.toFixed(2)}}</text>
+        </view>
+        <view class="val-item">
+          <text class="val-label">MA20</text>
+          <text class="val-num">{{ma.ma20.toFixed(2)}}</text>
+        </view>
+        <view class="val-item">
+          <text class="val-label">MA60</text>
+          <text class="val-num">{{ma.ma60.toFixed(2)}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 技术面资金共振 -->
+  <view class="card" wx:if="{{techMoney}}">
+    <view class="card-title">技术资金共振</view>
+    
+    <view class="tm-row">
+      <text class="tm-label">60日均线位置</text>
+      <text class="tm-value badge {{techMoney.above_ma60 ? 'badge-success' : 'badge-danger'}}">
+        {{techMoney.above_ma60 ? '价格在均线上方' : '价格在均线下方'}}
+      </text>
+    </view>
+
+    <view class="tm-row">
+      <text class="tm-label">MACD背离</text>
+      <text class="tm-value">{{techMoney.macd_divergence}}</text>
+    </view>
+
+    <view class="tm-row" wx:if="{{techMoney.northbound_inflow_5d !== null}}">
+      <text class="tm-label">北向资金5日</text>
+      <text class="tm-value {{techMoney.northbound_inflow_5d > 0 ? 'bull' : 'bear'}}">
+        {{techMoney.northbound_inflow_5d > 0 ? '净流入' : '净流出'}} {{Math.abs(techMoney.northbound_inflow_5d).toFixed(2)}} 亿
+      </text>
+    </view>
+
+    <view class="tm-row" wx:if="{{techMoney.main_inflow_5d !== null}}">
+      <text class="tm-label">主力资金5日</text>
+      <text class="tm-value {{techMoney.main_inflow_5d > 0 ? 'bull' : 'bear'}}">
+        {{techMoney.main_inflow_5d > 0 ? '净流入' : '净流出'}} {{Math.abs(techMoney.main_inflow_5d).toFixed(2)}} 亿
+      </text>
+    </view>
+
+    <view class="tm-row">
+      <text class="tm-label">主力判断</text>
+      <text class="tm-value">{{techMoney.main_signal}}</text>
+    </view>
+
+    <view class="tm-row" wx:if="{{techMoney.support_levels.length > 0}}">
+      <text class="tm-label">关键支撑位</text>
+      <text class="tm-value">{{techMoney.support_levels.join(', ')}}</text>
+    </view>
+
+    <view class="tm-row" wx:if="{{techMoney.resistance_levels.length > 0}}">
+      <text class="tm-label">关键压力位</text>
+      <text class="tm-value">{{techMoney.resistance_levels.join(', ')}}</text>
+    </view>
+
+    <view class="tm-row last">
+      <text class="tm-label">信号强度</text>
+      <text class="tm-value">多头: <text class="bull">{{techMoney.bull_strength}}</text> / 空头: <text class="bear">{{techMoney.bear_strength}}</text></text>
+    </view>
+  </view>
+
+  <!-- 基本面 -->
+  <view class="card" wx:if="{{fundamental}}">
+    <view class="card-title">基本面信息</view>
+    
+    <view class="fund-row">
+      <view class="fund-item">
+        <text class="fund-label">PE-TTM</text>
+        <text class="fund-value">{{fundamental.pe ? fundamental.pe.toFixed(2) : '暂无数据'}}</text>
+      </view>
+      <view class="fund-item">
+        <text class="fund-label">ROE</text>
+        <text class="fund-value">{{fundamental.roe ? fundamental.roe.toFixed(2) + '%' : '暂无数据'}}</text>
+      </view>
+    </view>
+
+    <view class="fund-row">
+      <text class="risk-status {{fundamental.is_st ? 'badge-danger' : 'badge-success'}}">
+        {{fundamental.is_st ? '⚠️ ST股票' : '✅ 非ST'}}
+      </text>
+    </view>
+  </view>
+
+  <!-- 分析结论 -->
+  <view class="card conclusion-card">
+    <view class="card-title">操作建议</view>
+    
+    <view class="risk-score">
+      <text class="rs-label">风险评分</text>
+      <view class="rs-bar">
+        <view class="rs-fill" style="width: {{riskScore}}%; background-color: {{riskScore < 30 ? '#52c41a' : riskScore < 60 ? '#faad14' : '#ff4d4f'}}"></view>
+      </view>
+      <text class="rs-text">{{riskScore}}/100 ({{riskScore < 30 ? '低风险' : riskScore < 60 ? '中风险' : '高风险'}})</text>
+    </view>
+
+    <view class="suggestion-box">
+      <text class="suggestion {{suggestion.includes('买入') ? 'bull' : suggestion.includes('卖出') ? 'bear' : 'neutral'}}">
+        {{suggestion}}
+      </text>
+    </view>
+
+    <view class="reason-list">
+      <view class="reason-item" wx:for="{{reason}}" wx:key="*this">
+        <text>• {{item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 回测按钮 -->
+  <view class="action-buttons">
+    <button class="btn-primary" bindtap="goStrategy">运行双均线策略回测</button>
+  </view>
+
+  <view class="disclaimer">
+    <text>⚠️ 以上分析仅供参考，不构成投资建议，股市有风险，投资需谨慎</text>
+  </view>
+</view>

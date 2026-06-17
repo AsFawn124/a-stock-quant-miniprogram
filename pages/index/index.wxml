@@ -1,0 +1,109 @@
+<!--pages/index/index.wxml-->
+<view class="container">
+  <!-- 欢迎卡片 -->
+  <view class="welcome-card">
+    <view class="pet-greeting">
+      <image class="pet-avatar" src="/static/images/pet-avatar.png"></image>
+      <view class="greeting-text">
+        <text class="hi-text">喵~ {{nickname}} </text>
+        <text class="today-text">今天也要理性炒股哦😺</text>
+      </view>
+    </view>
+    
+    <view class="date-info">
+      <text class="date">{{currentDate}}</text>
+      <text class="market-status {{marketOpen ? 'open' : 'closed'}}">
+        {{marketOpen ? '交易中' : '已收盘'}}
+      </text>
+    </view>
+  </view>
+
+  <!-- 搜索框 -->
+  <view class="search-card card">
+    <view class="search-box">
+      <image class="search-icon" src="/static/images/search.png"></image>
+      <input placeholder="输入股票代码或名称搜索" bindconfirm="onSearchConfirm" value="{{searchKeyword}}" bindinput="onSearchInput" />
+    </view>
+    <button class="btn-primary search-btn" bindtap="doSearch">搜索分析</button>
+  </view>
+
+  <!-- 功能入口 -->
+  <view class="card">
+    <view class="card-title">功能菜单</view>
+    <view class="func-grid">
+      <view class="func-item" bindtap="goToAnalyze">
+        <view class="func-icon icon-blue">
+          <image src="/static/images/func-analyze.png"></image>
+        </view>
+        <text class="func-name">个股分析</text>
+        <text class="func-desc">多维度技术分析</text>
+      </view>
+
+      <view class="func-item" bindtap="goToStrategy">
+        <view class="func-icon icon-green">
+          <image src="/static/images/func-strategy.png"></image>
+        </view>
+        <text class="func-name">策略回测</text>
+        <text class="func-desc">双均线策略</text>
+      </view>
+
+      <view class="func-item" bindtap="goToPick">
+        <view class="func-icon icon-purple">
+          <image src="/static/images/func-pick.png"></image>
+        </view>
+        <text class="func-name">多因子选股</text>
+        <text class="func-desc">智能评分排序</text>
+      </view>
+
+      <view class="func-item" bindtap="goToRisk">
+        <view class="func-icon icon-orange">
+          <image src="/static/images/func-risk.png"></image>
+        </view>
+        <text class="func-name">风控审核</text>
+        <text class="func-desc">组合持仓检查</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 热门板块 -->
+  <view class="card">
+    <view class="card-title">热门板块</view>
+    <view class="sector-list">
+      <view class="sector-item" wx:for="{{hotSectors}}" wx:key="id" bindtap="pickSector" data-sector="{{item.id}}">
+        <view class="sector-info">
+          <text class="sector-name">{{item.name}}</text>
+          <text class="sector-change {{item.change > 0 ? 'up' : 'down'}}">
+            {{item.change > 0 ? '+' : ''}}{{item.change}}%
+          </text>
+        </view>
+        <image class="arrow" src="/static/images/arrow-right.png"></image>
+      </view>
+    </view>
+  </view>
+
+  <!-- 最近浏览 -->
+  <view class="card" wx:if="{{historyStocks.length > 0}}">
+    <view class="card-title">最近浏览</view>
+    <view class="history-list">
+      <view class="history-item" wx:for="{{historyStocks}}" wx:key="code" bindtap="goHistoryStock" data-code="{{item.code}}">
+        <view>
+          <text class="stock-name">{{item.name}}</text>
+          <text class="stock-code">{{item.code}}</text>
+        </view>
+        <view>
+          <text class="stock-price {{item.change > 0 ? 'price-up' : 'price-down'}}">
+            {{item.price}}
+          </text>
+          <text class="stock-change {{item.change > 0 ? 'price-up' : 'price-down'}}">
+            ({{item.change > 0 ? '+' : ''}}{{item.change}}%)
+          </text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 免责提示 -->
+  <view class="disclaimer">
+    <text>⚠️ 以上分析仅供参考，不构成投资建议，股市有风险，投资需谨慎</text>
+  </view>
+</view>

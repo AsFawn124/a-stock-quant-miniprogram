@@ -1,0 +1,71 @@
+<!--pages/my/my.wxml-->
+<view class="container">
+  <!-- 用户信息 -->
+  <view class="user-card">
+    <view class="avatar">
+      <image src="{{userInfo.avatarUrl || '/static/images/default-avatar.png'}}"></image>
+    </view>
+    <view class="user-info">
+      <text class="nickname">{{userInfo.nickName || '未登录'}}</text>
+      <text class="tip" wx:if="{{app.globalData.isLogin}}>A股量化分析爱好者 🐱</text>
+    </view>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="menu-list card">
+    <view class="menu-item" bindtap="goHistory">
+      <view class="menu-icon icon-blue">
+        <image src="/static/images/history.png"></image>
+      </view>
+      <view class="menu-text">
+        <text class="menu-name">浏览历史</text>
+        <text class="menu-desc">查看最近浏览过的股票</text>
+      </view>
+      <image class="arrow" src="/static/images/arrow-right.png"></image>
+    </view>
+
+    <view class="menu-item" bindtap="goFavorites">
+      <view class="menu-icon icon-green">
+        <image src="/static/images/star.png"></image>
+      </view>
+      <view class="menu-text">
+        <text class="menu-name">我的自选</text>
+        <text class="menu-desc">收藏关注的股票</text>
+      </view>
+      <image class="arrow" src="/static/images/arrow-right.png"></image>
+    </view>
+
+    <view class="menu-item" bindtap="clearHistory">
+      <view class="menu-icon icon-orange">
+        <image src="/static/images/clean.png"></image>
+      </view>
+      <view class="menu-text">
+        <text class="menu-name">清除历史</text>
+        <text class="menu-desc">清除浏览历史记录</text>
+      </view>
+      <image class="arrow" src="/static/images/arrow-right.png"></image>
+    </view>
+
+    <view class="menu-item" bindtap="showAbout">
+      <view class="menu-icon icon-purple">
+        <image src="/static/images/info.png"></image>
+      </view>
+      <view class="menu-text">
+        <text class="menu-name">关于我们</text>
+        <text class="menu-desc">版本信息和说明</text>
+      </view>
+      <image class="arrow" src="/static/images/arrow-right.png"></image>
+    </view>
+  </view>
+
+  <!-- 退出登录 -->
+  <view class="card" wx:if="{{app.globalData.isLogin}}">
+    <button class="btn-logout" bindtap="logout">退出登录</button>
+  </view>
+
+  <!-- 免责 -->
+  <view class="disclaimer">
+    <text>⚠️ 本软件仅供学习交流，不构成任何投资建议</text>
+    <text>股市有风险，投资需谨慎</text>
+  </view>
+</view>

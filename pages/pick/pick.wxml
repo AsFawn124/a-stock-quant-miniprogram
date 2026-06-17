@@ -1,0 +1,102 @@
+<!--pages/pick/pick.wxml-->
+<view class="container">
+  <!-- 权重设置 -->
+  <view class="card">
+    <view class="card-title">因子权重设置</view>
+    
+    <view class="weight-item">
+      <view class="weight-info">
+        <text class="weight-name">动量因子</text>
+        <text class="weight-desc">过去20日收益率</text>
+      </view>
+      <view class="weight-value">
+        <text>{{weights.momentum.toFixed(2)}}</text>
+      </view>
+    </view>
+
+    <view class="weight-item">
+      <view class="weight-info">
+        <text class="weight-name">价值因子</text>
+        <text class="weight-desc">PE-TTM分位数（越低得分越高）</text>
+      </view>
+      <view class="weight-value">
+        <text>{{weights.value.toFixed(2)}}</text>
+      </view>
+    </view>
+
+    <view class="weight-item last">
+      <view class="weight-info">
+        <text class="weight-name">质量因子</text>
+        <text class="weight-desc">ROE > 10%得分</text>
+      </view>
+      <view class="weight-value">
+        <text>{{weights.quality.toFixed(2)}}</text>
+      </view>
+    </view>
+
+    <view class="weight-hint">提示: 总和保持为1效果最佳，默认等权</view>
+  </view>
+
+  <!-- 预置板块 -->
+  <view class="card" wx:if="{{hotSectors.length > 0}}">
+    <view class="card-title">选择预置板块</view>
+    <view class="sector-list">
+      <view class="sector-item" wx:for="{{hotSectors}}" wx:key="id" bindtap="selectSector" data-id="{{item.id}}">
+        <text>{{item.name}}</text>
+        <text class="checkmark wx:if="{{selectedSector === item.id}}">✓</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 开始选股按钮 -->
+  <button class="btn-primary run-btn" bindtap="runPick" loading="{{loading}}">
+    {{loading ? '选股中...' : '开始选股'}}
+  </button>
+
+  <!-- 选股结果 -->
+  <view class="card" wx:if="{{result.length > 0}}">
+    <view class="card-title">选股结果（按得分排序）</view>
+    
+    <view class="stock-list">
+      <view class="stock-item" wx:for="{{result}}" wx:key="code" bindtap="goStock" data-code="{{item.code}}" data-name="{{item.name}}">
+        <view class="stock-main">
+          <view>
+            <text class="stock-name">{{item.name}}</text>
+            <text class="stock-code">{{item.code}}</text>
+          </view>
+          <view class="score-box">
+            <text class="score">得分 {{item.total_score.toFixed(3)}}</text>
+          </view>
+        </view>
+        <view class="stock-factors">
+          <view class="factor-item">
+            <text class="f-label">动量</text>
+            <text class="f-val">{{item.momentum.toFixed(2)}}</text>
+          </view>
+          <view class="factor-item">
+            <text class="f-label">价值</text>
+            <text class="f-val">{{item.value.toFixed(2)}}</text>
+          </view>
+          <view class="factor-item">
+            <text class="f-label">质量</text>
+            <text class="f-val">{{item.quality.toFixed(2)}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 潜在失效场景 -->
+  <view class="card" wx:if="{{result.length > 0}}">
+    <view class="card-title">⚠️ 潜在失效场景</view>
+    <view class="failure-list">
+      <view class="failure-item" wx:for="{{failureScenarios}}" wx:key="*this">
+        <text>• {{item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="disclaimer">
+    <text>⚠️ 选股结果仅供参考，不构成投资建议</text>
+  </view>
+</view>

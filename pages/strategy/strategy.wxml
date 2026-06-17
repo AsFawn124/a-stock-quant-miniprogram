@@ -1,0 +1,144 @@
+<!--pages/strategy/strategy.wxml-->
+<view class="container">
+  <!-- 参数设置 -->
+  <view class="card">
+    <view class="card-title">策略参数设置</view>
+    
+    <view class="param-item">
+      <view class="param-label">
+        <text>快速均线周期</text>
+        <text class="desc">（默认5日）</text>
+      </view>
+      <view class="param-input">
+        <input type="number" bindinput="onFastMaChange" value="{{params.fast_ma}}" />
+      </view>
+    </view>
+
+    <view class="param-item">
+      <view class="param-label">
+        <text>慢速均线周期</text>
+        <text class="desc">（默认20日）</text>
+      </view>
+      <view class="param-input">
+        <input type="number" bindinput="onSlowMaChange" value="{{params.slow_ma}}" />
+      </view>
+    </view>
+
+    <view class="param-item">
+      <view class="param-label">
+        <text>成交量放大倍数</text>
+        <text class="desc">（默认1.5倍）</text>
+      </view>
+      <view class="param-input">
+        <input type="digit" step="0.1" bindinput="onVolumeChange" value="{{params.volume_multiple}}" />
+      </view>
+    </view>
+
+    <view class="param-item last">
+      <view class="param-label">
+        <text>止损比例</text>
+        <text class="desc">（默认7% = 0.07）</text>
+      </view>
+      <view class="param-input">
+        <input type="digit" step="0.01" bindinput="onStopLossChange" value="{{params.stop_loss}}" />
+      </view>
+    </view>
+  </view>
+
+  <!-- 股票信息 -->
+  <view class="card" wx:if="{{code}}">
+    <view class="stock-info">
+      <text class="stock-name">{{name}} ({{code}})</text>
+    </view>
+  </view>
+
+  <!-- 运行按钮 -->
+  <button class="btn-primary run-btn" bindtap="runBacktest" loading="{{loading}}">
+    {{loading ? '回测中...' : '开始回测'}}
+  </button>
+
+  <!-- 回测结果 -->
+  <view class="card" wx:if="{{result}}">
+    <view class="card-title">回测结果</view>
+    
+    <view class="result-grid">
+      <view class="result-item">
+        <text class="result-label">总收益率</text>
+        <text class="result-value {{result.total_return > 0 ? 'bull' : 'bear'}}">
+          {{result.total_return.toFixed(2)}}%
+        </text>
+      </view>
+      <view class="result-item">
+        <text class="result-label">年化收益</text>
+        <text class="result-value {{result.annual_return > 0 ? 'bull' : 'bear'}}">
+          {{result.annual_return.toFixed(2)}}%
+        </text>
+      </view>
+      <view class="result-item">
+        <text class="result-label">最大回撤</text>
+        <text class="result-value {{result.max_drawdown > 20 ? 'bear' : 'bull'}}">
+          {{result.max_drawdown.toFixed(2)}}%
+        </text>
+      </view>
+      <view class="result-item">
+        <text class="result-label">胜率</text>
+        <text class="result-value">{{result.win_rate.toFixed(1)}}%</text>
+      </view>
+    </div>
+
+    <view class="result-info">
+      <view class="info-row">
+        <text class="info-label">交易次数</text>
+        <text class="info-value">{{result.trade_count}}</text>
+      </view>
+      <view class="info-row" wx:if="{{result.sharpe_ratio}}">
+        <text class="info-label">夏普比率</text>
+        <text class="info-value">{{result.sharpe_ratio.toFixed(2)}}</text>
+      </view>
+    </view>
+
+    <!-- 交易信号 -->
+    <view class="signals" wx:if="{{result.signals.length > 0}}">
+      <view class="signals-title">最近交易信号</view>
+      <view class="signal-item" wx:for="{{result.signals.slice(-10)}}" wx:key="index">
+        <text class="signal-date">{{item.date}}</text>
+        <text class="signal-type {{item.type === 'buy' ? 'buy' : 'sell'}}">
+          {{item.type === 'buy' ? '🟢 买入' : '🔴 卖出'}}
+        </text>
+        <text class="signal-price">@ {{item.price.toFixed(2)}}</text>
+      </view>
+      <view class="more" wx:if="{{result.signals.length > 10}}">
+        ... 省略剩余 {{result.signals.length - 10}} 条信号
+      </view>
+    </view>
+  </view>
+
+  <!-- 红队测试：潜在失效场景 -->
+  <view class="card" wx:if="{{result}}">
+    <view class="card-title">⚠️ 红队测试 - 潜在失效场景</view>
+    <view class="failure-list">
+      <view class="failure-item" wx:for="{{failureScenarios}}" wx:key="*this">
+        <text>• {{item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 风控审核 -->
+  <view class="card" wx:if="{{result}}">
+    <view class="card-title">风控快速审核</view>
+    <view class="risk-check">
+      <text class="risk-item {{result.max_drawdown <= 20 ? 'pass' : 'fail'}}">
+        ✓ 最大回撤 {{result.max_drawdown.toFixed(1)}}% {{result.max_drawdown <= 20 ? '≤ 20% 通过' : '> 20% 否决'}}
+      </text>
+    </view>
+    <view class="risk-conclusion">
+      <text class="badge {{result.max_drawdown <= 20 ? 'badge-success' : 'badge-danger'}}">
+        {{result.max_drawdown <= 20 ? '✅ 通过风控' : '❌ 否决策略'}}
+      </text>
+    </view>
+  </div>
+
+  <view class="disclaimer">
+    <text>⚠️ 回测结果基于历史数据，不代表未来表现</text>
+  </view>
+</view>
